@@ -13,6 +13,7 @@
     <!-- Composition API Counter -->
     <section style="border: 1px solid #ccc; padding: 1rem;">
       <h2>Composition API Counter</h2>
+      <p v-if="compositionCount == 0" style="color: red;">This is now 0</p>
       <p>Count: {{ compositionCount }}</p>
       <button @click="incrementComposition">Increment</button>
       <button @click="decrementComposition">Decrement</button>
@@ -24,8 +25,7 @@
 import { ref } from 'vue';
 
 export default {
-  name: 'CombinedCounter',
-
+ 
   // Options API part
   data() {
     return {
@@ -43,14 +43,21 @@ export default {
 
   // Composition API part
   setup() {
+    let incrementComposition;
+    let decrementComposition;
     const compositionCount = ref(0);
+    const mess = ref("stop");
 
-    const incrementComposition = () => {
-      compositionCount.value++;
-    };
 
-    const decrementComposition = () => {
+      decrementComposition = () => {
+        if(compositionCount.value === 0){
+            return;
+        }
       compositionCount.value--;
+    };
+   
+   incrementComposition = () => {
+      compositionCount.value++;
     };
 
     return {
